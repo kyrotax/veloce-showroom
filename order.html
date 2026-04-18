@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Configure | VELOCE</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="page-padding">
+    <nav class="navbar glass">
+      <div class="logo">VELOCE</div>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/models.html">Models</a></li>
+        <li><a href="/about.html">Heritage</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main class="container page-content fade-in-up">
+      <div class="form-container glass">
+        <h1 class="page-title" style="font-size: 2rem;">Submit Order Interest</h1>
+        <p style="text-align:center; color: #a1a1a1; margin-bottom: 2rem;">Complete the form to reserve your model.</p>
+        
+        <form id="orderForm">
+          <div class="form-group">
+            <label for="modelSelect">Select Model</label>
+            <select id="modelSelect" required></select>
+          </div>
+
+          <div id="selectedCarPreview" class="order-preview hidden">
+            <div id="previewImage" style="height:160px; border-radius: 6px; background: center/cover no-repeat;"></div>
+            <p id="previewPrice" style="text-align:center; color: var(--accent); font-weight: 800; font-size: 1.3rem; margin-top: 0.75rem;"></p>
+          </div>
+          
+          <div class="form-group">
+            <label for="exteriorColor">Exterior Color Option</label>
+            <select id="exteriorColor">
+              <option value="rosso">Rosso Corsa (Red)</option>
+              <option value="nero">Nero Noctis (Black)</option>
+              <option value="bianco">Bianco Isis (White)</option>
+              <option value="grigio">Grigio Titans (Grey)</option>
+              <option value="blu">Blu Nethuns (Blue)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="John Doe" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="john@example.com" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+62 812 345 6789" required />
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Additional Notes</label>
+            <textarea id="notes" rows="3" placeholder="Any special requirements..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Submit Request</button>
+        </form>
+        <div id="formSuccessMessage" class="hidden success-msg">Your request has been securely submitted. A concierge will contact you shortly.</div>
+      </div>
+    </main>
+    <footer>
+      <p>&copy; 2026 VELOCE MOTORS. All Rights Reserved.</p>
+    </footer>
+
+    <script type="module">
+      import { cars, getCarById, formatPrice } from '/src/carData.js';
+
+      const select = document.getElementById('modelSelect');
+      const preview = document.getElementById('selectedCarPreview');
+      const previewImage = document.getElementById('previewImage');
+      const previewPrice = document.getElementById('previewPrice');
+
+      // Populate dropdown grouped by category
+      const grouped = {};
+      cars.forEach(c => {
+        if (!grouped[c.category]) grouped[c.category] = [];
+        grouped[c.category].push(c);
+      });
+      Object.entries(grouped).forEach(([cat, list]) => {
+        const optgroup = document.createElement('optgroup');
+        optgroup.label = cat;
+        list.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = `${c.name} — ${formatPrice(c.price)}`;
+          optgroup.appendChild(opt);
+        });
+        select.appendChild(optgroup);
+      });
+
+      // Pre-select from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const model = urlParams.get('model');
+      if (model) select.value = model;
+
+      function updatePreview() {
+        const car = getCarById(select.value);
+        previewImage.style.backgroundImage = `url('${car.image}')`;
+        previewPrice.textContent = formatPrice(car.price);
+        preview.classList.remove('hidden');
+      }
+      select.addEventListener('change', updatePreview);
+      updatePreview();
+
+      document.getElementById('orderForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Save to Recent Purchases in LocalStorage
+        const car = getCarById(select.value);
+        const fullName = document.getElementById('fullName').value.trim();
+        // Anonymize name (e.g. John Doe -> John D.)
+        const nameParts = fullName.split(' ');
+        const displayName = nameParts.length > 1 
+          ? `${nameParts[0]} ${nameParts[nameParts.length - 1].charAt(0)}.` 
+          : fullName;
+
+        const purchase = {
+          name: displayName,
+          carName: car.name,
+          category: car.category,
+          price: formatPrice(car.price),
+          date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+        };
+
+        const recent = JSON.parse(localStorage.getItem('recentPurchases')) || [];
+        recent.unshift(purchase); // Add to top
+        if(recent.length > 5) recent.pop(); // Keep only last 5
+        localStorage.setItem('recentPurchases', JSON.stringify(recent));
+
+        document.getElementById('orderForm').style.display = 'none';
+        document.getElementById('formSuccessMessage').classList.remove('hidden');
+      });
+    </script>
+  </body>
+</html>

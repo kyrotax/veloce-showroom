@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VELOCE | Premium Car Showroom Surabaya</title>
+    <meta name="description" content="Discover Lamborghini, Ferrari, Porsche, BMW, McLaren & Mercedes-Benz at Veloce Motors Surabaya." />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <nav class="navbar glass">
+      <div class="logo">VELOCE</div>
+      <ul class="nav-links">
+        <li><a href="/" class="active">Home</a></li>
+        <li><a href="/models.html">Models</a></li>
+        <li><a href="/about.html">Heritage</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-content fade-in-up">
+        <h1>BEYOND LIMITS</h1>
+        <p>Experience the pinnacle of automotive engineering.</p>
+        <a href="/models.html" class="btn btn-primary">Discover the Fleet</a>
+      </div>
+    </header>
+
+    <section class="featured-section">
+      <h2 class="section-title">Featured Models</h2>
+      <div class="card-grid" id="featuredGrid"></div>
+      <div style="text-align: center; margin-top: 2.5rem;">
+        <a href="/models.html" class="btn btn-outline">View All Models →</a>
+      </div>
+    </section>
+
+    <section class="featured-section">
+      <h2 class="section-title">Recent Purchases</h2>
+      <div class="container fade-in-up">
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Model</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="purchasesTableBody">
+              <!-- JS populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 VELOCE MOTORS. All Rights Reserved.</p>
+    </footer>
+
+    <script type="module">
+      import { cars, formatPrice } from '/src/carData.js';
+
+      // Show 4 featured cars (mix of categories)
+      const featured = ['aventador', 'sf90', 'taycan', 'urus'];
+      const grid = document.getElementById('featuredGrid');
+
+      grid.innerHTML = cars
+        .filter(c => featured.includes(c.id))
+        .map((car, i) => `
+          <div class="card fade-in-up" style="animation-delay: ${i * 0.1}s">
+            <div class="card-badge-row">
+              <span class="card-badge badge-category">${car.category}</span>
+            </div>
+            <div class="card-image" style="height:250px; background: url('${car.image}') center/cover no-repeat;"></div>
+            <div class="card-body">
+              <p class="card-brand">${car.brand}</p>
+              <h3>${car.name}</h3>
+              <p class="card-price">${formatPrice(car.price)}</p>
+              <a href="/details.html?model=${car.id}" class="btn btn-outline">View Details</a>
+            </div>
+          </div>
+        `).join('');
+
+      // Render Recent Purchases
+      const tbody = document.getElementById('purchasesTableBody');
+      const recent = JSON.parse(localStorage.getItem('recentPurchases')) || [];
+      
+      if (recent.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No recent purchases to display.</td></tr>';
+      } else {
+        tbody.innerHTML = recent.map(p => `
+          <tr>
+            <td style="font-weight: 600;">${p.name}</td>
+            <td>${p.carName}</td>
+            <td style="color: var(--text-muted);">${p.category}</td>
+            <td style="color: var(--text-muted);">${p.price}</td>
+            <td style="color: var(--text-muted);">${p.date}</td>
+            <td><span class="status-badge">Reserved</span></td>
+          </tr>
+        `).join('');
+      }
+    </script>
+  </body>
+</html>

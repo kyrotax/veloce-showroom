@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car Detail | VELOCE</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <nav class="navbar glass">
+      <div class="logo">VELOCE</div>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/models.html">Models</a></li>
+        <li><a href="/about.html">Heritage</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main class="page-content">
+      <div class="hero-detail glass-overlay fade-in-up">
+        <div id="detail-image" style="width: 100%; max-width: 700px; height: 350px; margin: 0 auto 2rem; border-radius: 8px; background: center/cover no-repeat;"></div>
+        <p class="detail-brand" id="detail-brand"></p>
+        <h1 id="detail-title"></h1>
+        <p class="tagline" id="detail-tagline"></p>
+        <p class="detail-price" id="detail-price"></p>
+      </div>
+      
+      <div class="container specs-grid fade-in-up" style="animation-delay: 0.2s">
+        <div class="spec-item">
+          <h4>0-60 MPH</h4>
+          <p id="spec-0-60"></p>
+        </div>
+        <div class="spec-item">
+          <h4>Top Speed</h4>
+          <p id="spec-top-speed"></p>
+        </div>
+        <div class="spec-item">
+          <h4>Horsepower</h4>
+          <p id="spec-hp"></p>
+        </div>
+        <div class="spec-item">
+          <h4>Engine</h4>
+          <p id="spec-engine"></p>
+        </div>
+      </div>
+
+      <div class="container text-center order-cta fade-in-up" style="animation-delay: 0.4s">
+        <button id="order-btn" class="btn btn-primary" onclick="proceedToOrder()">Configure & Order</button>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 VELOCE MOTORS. All Rights Reserved.</p>
+    </footer>
+    <script type="module">
+      import { getCarById, formatPrice } from '/src/carData.js';
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const modelId = urlParams.get('model') || 'aventador';
+      const car = getCarById(modelId);
+
+      document.getElementById('detail-title').textContent = car.name;
+      document.getElementById('detail-brand').textContent = car.brand;
+      document.getElementById('detail-tagline').textContent = car.tagline;
+      document.getElementById('detail-price').textContent = 'Starting from ' + formatPrice(car.price);
+      document.getElementById('detail-image').style.backgroundImage = `url('${car.image}')`;
+      document.getElementById('spec-0-60').textContent = car.specs.speed060;
+      document.getElementById('spec-top-speed').textContent = car.specs.topSpeed;
+      document.getElementById('spec-hp').textContent = car.specs.hp;
+      document.getElementById('spec-engine').textContent = car.specs.engine;
+      document.title = `${car.name} | VELOCE`;
+
+      // expose for inline onclick
+      window.proceedToOrder = () => {
+        window.location.href = `/order.html?model=${modelId}`;
+      };
+    </script>
+  </body>
+</html>

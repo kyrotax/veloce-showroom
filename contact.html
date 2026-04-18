@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | VELOCE</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="page-padding">
+    <nav class="navbar glass">
+      <div class="logo">VELOCE</div>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/models.html">Models</a></li>
+        <li><a href="/about.html">Heritage</a></li>
+        <li><a href="/contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main class="container page-content">
+      <h1 class="page-title fade-in-up">Visit Our Showroom</h1>
+      
+      <div class="contact-grid fade-in-up">
+        <div class="contact-info glass">
+          <h3 style="color: #d82b2b; margin-bottom: 1rem;">Veloce Motors — Surabaya</h3>
+          <p>Jl. Basuki Rahmat No. 8-12</p>
+          <p>Surabaya, Jawa Timur 60271</p>
+          <p>Indonesia</p>
+          <br>
+          <h4 style="color: #d82b2b; margin-bottom: 0.5rem; margin-top: 1rem;">Operating Hours</h4>
+          <p>Mon – Sat: 09:00 – 20:00 WIB</p>
+          <p>Sunday: 10:00 – 17:00 WIB</p>
+          <br>
+          <h4 style="color: #d82b2b; margin-bottom: 0.5rem; margin-top: 1rem;">Contact</h4>
+          <p>Email: info@velocemotors.co.id</p>
+          <p>Phone: +62 31 5678 9012</p>
+          <p>WhatsApp: +62 812 3456 7890</p>
+          <br>
+          <div style="margin-top: 1.5rem; border-radius: 8px; overflow: hidden; border: 1px solid var(--glass-border);">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.6347953824586!2d112.7378!3d-7.2756!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7f94e4b62f2e9%3A0x7b0b8e5a0c0e1e0a!2sJl.%20Basuki%20Rahmat%2C%20Surabaya!5e0!3m2!1sen!2sid!4v1700000000000"
+              width="100%"
+              height="250"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+        
+        <div class="contact-form glass">
+          <h3 style="margin-bottom: 1.5rem; text-align: center;">Send Us an Inquiry</h3>
+          <form id="contactForm" onsubmit="handleContactSubmit(event)">
+            <div class="form-group">
+              <label for="contactName">Full Name</label>
+              <input type="text" id="contactName" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="contactPhone">Phone</label>
+              <input type="tel" id="contactPhone" placeholder="+62 812 xxx xxxx" />
+            </div>
+            <div class="form-group">
+              <label for="contactSubject">Subject</label>
+              <select id="contactSubject">
+                <option value="general">General Inquiry</option>
+                <option value="testdrive">Book a Test Drive</option>
+                <option value="service">After-Sales Service</option>
+                <option value="partnership">Business Partnership</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="4" placeholder="Tell us how we can help…" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-outline btn-full">Send Inquiry</button>
+          </form>
+          <div id="contactSuccess" class="hidden success-msg" style="margin-top: 1rem;">Thank you! Our Surabaya team will get back to you within 24 hours.</div>
+        </div>
+      </div>
+
+    </main>
+    <footer>
+      <p>&copy; 2026 VELOCE MOTORS. All Rights Reserved.</p>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+    <script>
+      function handleContactSubmit(e) {
+        e.preventDefault();
+        document.getElementById('contactForm').style.display = 'none';
+        document.getElementById('contactSuccess').classList.remove('hidden');
+      }
+    </script>
+  </body>
+</html>
